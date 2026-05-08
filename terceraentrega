@@ -1,0 +1,43 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+fig = plt.figure(figsize=(10,7))
+ax = fig.add_subplot(111, projection='3d')
+
+
+x = np.linspace(-10, 10, 30)
+y = np.linspace(-10, 10, 30)
+
+
+X, Y = np.meshgrid(x, y)
+
+
+Z = (65 + 10*X - 12*Y) / 33
+
+
+ax.plot_surface(X, Y, Z, alpha=0.7)
+
+
+P = (1, -2, 3)
+Q = (4, 6, 1)
+R = (-2, 1, 1)
+
+
+ax.scatter(*P, s=60, label='P(1,-2,3)')
+ax.scatter(*Q, s=60, label='Q(4,6,1)')
+ax.scatter(*R, s=60, label='R(-2,1,1)')
+
+
+ax.set_xlabel('Eje X')
+ax.set_ylabel('Eje Y')
+ax.set_zlabel('Eje Z')
+
+
+plt.title("Representación gráfica de un plano en 3D")
+
+
+ax.legend()
+
+
+plt.show()
